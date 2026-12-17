@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>굴려굴려 송년회 팀짜기</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            party: {
+              night: '#140B14',
+              plum: '#241222',
+              crimson: '#E11D48',
+              rose: '#FB7185',
+              gold: '#F59E0B',
+              amber: '#FBBF24',
+              cream: '#FFFDF8',
+              warm: '#FEF6E7',
+            },
+          },
+          boxShadow: {
+            stage: '0 20px 50px -12px rgba(20, 11, 20, 0.28)',
+            card: '0 10px 28px -6px rgba(20, 11, 20, 0.12), 0 4px 10px -2px rgba(245, 158, 11, 0.08)',
+            rollBtn: '0 7px 0 #9F1239, 0 14px 26px rgba(225, 29, 72, 0.35)',
+            rollBtnHover: '0 5px 0 #9F1239, 0 12px 22px rgba(225, 29, 72, 0.42)',
+            rollBtnActive: '0 1px 0 #9F1239, 0 4px 10px rgba(225, 29, 72, 0.24)',
+          },
+          keyframes: {
+            countdownPop: {
+              '0%': { opacity: '0', transform: 'scale(0.45) rotate(-8deg)' },
+              '55%': { opacity: '1', transform: 'scale(1.14) rotate(3deg)' },
+              '80%': { transform: 'scale(0.96) rotate(-1deg)' },
+              '100%': { opacity: '1', transform: 'scale(1) rotate(0deg)' },
+            },
+            diceSpin: {
+              '0%': { transform: 'rotate(0deg) scale(1)' },
+              '25%': { transform: 'rotate(-18deg) scale(1.12)' },
+              '50%': { transform: 'rotate(18deg) scale(1.16)' },
+              '75%': { transform: 'rotate(-12deg) scale(1.08)' },
+              '100%': { transform: 'rotate(0deg) scale(1)' },
+            },
+            slideInLeft: {
+              '0%': { opacity: '0', transform: 'translateX(-72px) scale(0.94)' },
+              '70%': { opacity: '1', transform: 'translateX(8px) scale(1.01)' },
+              '100%': { opacity: '1', transform: 'translateX(0) scale(1)' },
+            },
+            slideInRight: {
+              '0%': { opacity: '0', transform: 'translateX(72px) scale(0.94)' },
+              '70%': { opacity: '1', transform: 'translateX(-8px) scale(1.01)' },
+              '100%': { opacity: '1', transform: 'translateX(0) scale(1)' },
+            },
+            chipPop: {
+              '0%': { opacity: '0', transform: 'scale(0.85) translateY(4px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-5px)' },
+            },
+          },
+          animation: {
+            countdownPop: 'countdownPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+            diceSpin: 'diceSpin 0.42s ease-in-out infinite',
+            slideInLeft: 'slideInLeft 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            slideInRight: 'slideInRight 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            chipPop: 'chipPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            floatSlow: 'floatSlow 2.8s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFDF8;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(225, 29, 72, 0.11) 0%, transparent 30%),
+        radial-gradient(circle at 90% 12%, rgba(245, 158, 11, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 50% 95%, rgba(225, 29, 72, 0.07) 0%, transparent 38%),
+        radial-gradient(#E8D8C3 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      color: #1E1B24;
+      overflow-x: hidden;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF6E7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DFC6A8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C9A984;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-rose-100 selection:text-rose-900">
+  <!-- Toast Banner (No alert/confirm used) -->
+  <div
+    id="toastContainer"
+    aria-live="polite"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"
+  ></div>
+
+  <!-- Main Container -->
+  <div class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col">
+    <!-- Top Bar: Brand + Chapter Stepper + Sound Toggle -->
+    <header class="bg-white/95 backdrop-blur border border-amber-200/90 rounded-3xl shadow-card px-4 py-3.5 sm:px-6 sm:py-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center justify-between sm:justify-start gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-600 to-amber-500 text-white text-xl flex items-center justify-center shadow-sm select-none">
+            🎲
+          </span>
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
+              YEAR-END PARTY TEAM DRAW
+            </p>
+            <h1 class="text-lg sm:text-xl font-black text-slate-900 leading-tight">
+              굴려굴려 <span class="text-rose-600">송년회</span> 팀짜기
+            </h1>
+          </div>
+        </div>
+
+        <!-- Mobile Sound Button -->
+        <button
+          type="button"
+          id="soundToggleMobileBtn"
+          aria-pressed="true"
+          class="sm:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-xs font-extrabold transition cursor-pointer"
+          title="효과음 켜기/끄기"
+        >
+          <span id="soundIconMobile">🔊</span>
+          <span id="soundLabelMobile">ON</span>
+        </button>
+      </div>
+
+      <!-- Chapter Progress Pills & Desktop Sound Toggle -->
+      <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-3">
+        <nav aria-label="챕터 진행 단계" class="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-between sm:justify-end">
+          <span
+            id="stepBadge1"
+            class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-rose-600 text-white shadow-xs transition"
+          >
+            1. 설정
+          </span>
+          <span class="text-slate-300 text-xs font-bold">›</span>
+          <span
+            id="stepBadge2"
+            class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500 transition"
+          >
+            2. 3초 카운트다운
+          </span>
+          <span class="text-slate-300 text-xs font-bold">›</span>
+          <span
+            id="stepBadge3"
+            class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500 transition"
+          >
+            3. 팀 결과
+          </span>
+        </nav>
+
+        <button
+          type="button"
+          id="soundToggleDesktopBtn"
+          aria-pressed="true"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-950 border border-amber-200 text-xs font-extrabold transition cursor-pointer shrink-0"
+          title="효과음 켜기/끄기"
+        >
+          <span id="soundIconDesktop">🔊</span>
+          <span id="soundLabelDesktop">효과음 ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 1: 설정 화면 (Simple & Clean Setup Screen)                    -->
+    <!-- ===================================================================== -->
+    <section
+      id="chapterSetup"
+      aria-labelledby="setupHeading"
+      class="flex-1 bg-white/95 backdrop-blur border border-amber-200/90 rounded-3xl shadow-card p-5 sm:p-8 flex flex-col justify-between"
+    >
+      <div class="space-y-7">
+        <!-- Intro -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-amber-100">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold mb-1.5">
+              CHAPTER 01 · SETUP
+            </span>
+            <h2 id="setupHeading" class="text-xl sm:text-2xl font-black text-slate-900">
+              참가자 이름과 팀 개수를 정해 주세요
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              이름을 추가하고 <strong class="text-slate-700">1팀 ~ 5팀</strong> 중 원하는 팀 수를 선택한 뒤 굴려보세요!
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="quickSampleBtn"
+              class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-900 border border-amber-200 text-xs font-extrabold transition cursor-pointer"
+            >
+              🎁 샘플 6명 채우기
+            </button>
+            <button
+              type="button"
+              id="clearAllNamesBtn"
+              class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-bold transition cursor-pointer"
+            >
+              전체 비우기
+            </button>
+          </div>
+        </div>
+
+        <!-- Step A: Participant Name Input + Chips -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="participantInput" class="text-sm sm:text-base font-extrabold text-slate-900">
+              참가자 이름 추가
+            </label>
+            <span
+              id="participantCountBadge"
+              class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs sm:text-sm font-black shadow-xs"
+            >
+              0명
+            </span>
+          </div>
+
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="participantInput"
+              maxlength="30"
+              placeholder="이름 입력 (예: 김민지 또는 김민지, 박준호, 이서연)"
+              class="flex-1 min-w-0 px-4 py-3 rounded-2xl bg-amber-50/40 focus:bg-white border-2 border-amber-200/80 focus:border-rose-500 focus:ring-4 focus:ring-rose-100 outline-none text-sm sm:text-base font-semibold text-slate-900 placeholder:text-slate-400 transition"
+            />
+            <button
+              type="button"
+              id="addParticipantBtn"
+              class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-sm sm:text-base font-extrabold shrink-0 transition cursor-pointer"
+            >
+              추가
+            </button>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400">
+            Enter 키로 바로 추가되며, 쉼표(,)나 줄바꿈으로 여러 이름을 한 번에 넣을 수도 있어요.
+          </p>
+
+          <!-- Chips Box -->
+          <div
+            id="participantChipsBox"
+            class="min-h-[112px] max-h-[210px] overflow-y-auto p-3.5 rounded-2xl bg-amber-50/35 border border-dashed border-amber-300/90 flex flex-wrap gap-2 content-start"
+          >
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Step B: Team Count Selector (1 ~ 5 Teams) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm sm:text-base font-extrabold text-slate-900">
+              몇 팀으로 할까요? (1 ~ 5팀)
+            </span>
+            <span id="selectedTeamLabel" class="text-xs sm:text-sm font-extrabold text-rose-600">
+              2팀 선택됨 (A팀, B팀)
+            </span>
+          </div>
+
+          <div role="group" aria-label="팀 개수 선택 1팀부터 5팀까지" class="grid grid-cols-5 gap-2 sm:gap-3">
+            <button type="button" data-teams="1" class="team-count-btn py-3.5 sm:py-4 rounded-2xl border-2 font-black text-sm sm:text-base transition cursor-pointer flex flex-col items-center justify-center gap-0.5">
+              <span>1팀</span>
+              <span class="text-[10px] font-bold opacity-75">A</span>
+            </button>
+            <button type="button" data-teams="2" class="team-count-btn py-3.5 sm:py-4 rounded-2xl border-2 font-black text-sm sm:text-base transition cursor-pointer flex flex-col items-center justify-center gap-0.5">
+              <span>2팀</span>
+              <span class="text-[10px] font-bold opacity-75">A · B</span>
+            </button>
+            <button type="button" data-teams="3" class="team-count-btn py-3.5 sm:py-4 rounded-2xl border-2 font-black text-sm sm:text-base transition cursor-pointer flex flex-col items-center justify-center gap-0.5">
+              <span>3팀</span>
+              <span class="text-[10px] font-bold opacity-75">A · B · C</span>
+            </button>
+            <button type="button" data-teams="4" class="team-count-btn py-3.5 sm:py-4 rounded-2xl border-2 font-black text-sm sm:text-base transition cursor-pointer flex flex-col items-center justify-center gap-0.5">
+              <span>4팀</span>
+              <span class="text-[10px] font-bold opacity-75">A~D</span>
+            </button>
+            <button type="button" data-teams="5" class="team-count-btn py-3.5 sm:py-4 rounded-2xl border-2 font-black text-sm sm:text-base transition cursor-pointer flex flex-col items-center justify-center gap-0.5">
+              <span>5팀</span>
+              <span class="text-[10px] font-bold opacity-75">A~E</span>
+            </button>
+          </div>
+
+          <div
+            id="teamPreviewHelper"
+            class="px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs sm:text-sm font-bold text-amber-950"
+          >
+            참가자를 추가하면 팀 배정 미리보기가 나타납니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Action Button -->
+      <div class="pt-7 mt-7 border-t border-amber-100">
+        <button
+          type="button"
+          id="startRollBtn"
+          class="w-full py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 hover:from-rose-700 hover:to-amber-600 text-white font-black text-lg sm:text-2xl tracking-tight shadow-rollBtn hover:shadow-rollBtnHover active:shadow-rollBtnActive active:translate-y-[4px] transition-all duration-150 flex items-center justify-center gap-3 cursor-pointer"
+        >
+          <span class="text-2xl sm:text-3xl leading-none select-none">🎲</span>
+          <span>굴려굴려 랜덤팀짜기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 2: 3초 카운트다운 & 굴려굴려 연출 (Dramatic 3s Countdown)     -->
+    <!-- ===================================================================== -->
+    <section
+      id="chapterCountdown"
+      aria-live="assertive"
+      aria-labelledby="countdownHeading"
+      class="hidden flex-1 bg-gradient-to-br from-party-night via-party-plum to-rose-950 text-white border border-amber-400/30 rounded-3xl shadow-stage p-6 sm:p-10 flex-col items-center justify-center text-center relative overflow-hidden min-h-[430px]"
+    >
+      <!-- Ambient glowing orbs -->
+      <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-rose-500/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col items-center max-w-md w-full space-y-6">
+        <span class="px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-300 text-xs font-extrabold tracking-wide">
+          CHAPTER 02 · 3초 카운트다운
+        </span>
+
+        <div class="flex items-center justify-center gap-3">
+          <span id="countdownDice" class="text-4xl sm:text-5xl animate-diceSpin select-none">🎲</span>
+          <h2 id="countdownHeading" class="text-lg sm:text-2xl font-black text-amber-100">
+            굴려굴려! 팀 섞는 중...
+          </h2>
+        </div>
+
+        <!-- Huge Dramatic Countdown Display -->
+        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-white/10 backdrop-blur-md border-4 border-amber-300/80 shadow-[0_0_50px_rgba(245,158,11,0.35)] flex items-center justify-center">
+          <span
+            id="countdownNumber"
+            class="text-7xl sm:text-8xl font-black text-amber-300 drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)] select-none animate-countdownPop"
+          >
+            3
+          </span>
+        </div>
+
+        <!-- Live Shuffling Name Preview Strip -->
+        <div class="w-full bg-black/30 border border-white/15 rounded-2xl px-4 py-3">
+          <p class="text-[11px] font-bold text-amber-200/80 mb-1">실시간 셔플 중</p>
+          <p id="shufflingNamesText" class="text-sm sm:text-base font-extrabold text-white truncate">
+            참가자 섞는 중...
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="cancelCountdownBtn"
+          class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100/90 text-xs font-bold border border-white/15 transition cursor-pointer"
+        >
+          취소하고 설정으로 돌아가기
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 3: 팀 결과 화면 (Left & Right Side Entrance Reveal)         -->
+    <!-- ===================================================================== -->
+    <section
+      id="chapterResult"
+      aria-labelledby="resultHeading"
+      class="hidden flex-1 bg-white/95 backdrop-blur border border-amber-200/90 rounded-3xl shadow-card p-5 sm:p-8 flex flex-col justify-between"
+    >
+      <div>
+        <!-- Result Header -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 mb-6 border-b border-amber-100">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold mb-1.5">
+              CHAPTER 03 · TEAM REVEAL
+            </span>
+            <h2 id="resultHeading" class="text-xl sm:text-2xl font-black text-slate-900">
+              🎉 송년회 팀 배정 완료!
+            </h2>
+            <p id="resultMetaText" class="text-xs sm:text-sm text-slate-500 mt-1">
+              양쪽 사이드에서 팀 카드가 등장했습니다.
+            </p>
+          </div>
+
+          <!-- Post-draw Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="rerollCountdownBtn"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+            >
+              <span>🎲</span>
+              <span>다시 굴리기 (3초 카운트다운)</span>
+            </button>
+            <button
+              type="button"
+              id="copyResultBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-950 border border-amber-300 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+            >
+              <span>📋</span>
+              <span>결과 복사하기</span>
+            </button>
+            <button
+              type="button"
+              id="backToSetupBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+            >
+              <span>⚙️</span>
+              <span>설정으로 돌아가기</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Team Cards Grid (Alternating Left/Right Slide-In) -->
+        <div id="teamsRevealGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Populated dynamically with alternating left/right animations -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * 굴려굴려 송년회 팀짜기
+     * 3-Chapter Flow:
+     *  - Chapter 1: Setup (Participant chips + 1~5 teams selector)
+     *  - Chapter 2: 3-second countdown (3! -> 2! -> 1! -> 굴려굴려!) + rising Web Audio tones
+     *  - Chapter 3: Alternating Left/Right side entrance for A팀 ~ E팀 + per-side/team sound effects
+     */
+    (function () {
+      'use strict';
+
+      const TEAM_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+      const SAMPLE_NAMES = ['김민지', '박준호', '이서연', '최지훈', '정다은', '강도현'];
+
+      const TEAM_CARD_STYLES = {
+        A: {
+          sideLabel: '← 왼쪽 사이드 등장',
+          animClass: 'animate-slideInLeft',
+          headerBg: 'bg-rose-50 border-rose-200',
+          badge: 'bg-rose-600 text-white',
+          border: 'border-rose-200',
+          dot: 'bg-rose-500',
+        },
+        B: {
+          sideLabel: '오른쪽 사이드 등장 →',
+          animClass: 'animate-slideInRight',
+          headerBg: 'bg-amber-50 border-amber-200',
+          badge: 'bg-amber-500 text-white',
+          border: 'border-amber-200',
+          dot: 'bg-amber-500',
+        },
+        C: {
+          sideLabel: '← 왼쪽 사이드 등장',
+          animClass: 'animate-slideInLeft',
+          headerBg: 'bg-orange-50 border-orange-200',
+          badge: 'bg-orange-600 text-white',
+          border: 'border-orange-200',
+          dot: 'bg-orange-500',
+        },
+        D: {
+          sideLabel: '오른쪽 사이드 등장 →',
+          animClass: 'animate-slideInRight',
+          headerBg: 'bg-pink-50 border-pink-200',
+          badge: 'bg-pink-600 text-white',
+          border: 'border-pink-200',
+          dot: 'bg-pink-500',
+        },
+        E: {
+          sideLabel: '← 왼쪽 사이드 등장',
+          animClass: 'animate-slideInLeft',
+          headerBg: 'bg-yellow-50 border-yellow-200',
+          badge: 'bg-amber-600 text-white',
+          border: 'border-amber-200',
+          dot: 'bg-amber-600',
+        },
+      };
+
+      // Central State
+      const state = {
+        chapter: 'setup', // 'setup' | 'countdown' | 'result'
+        participants: [],
+        teamCount: 2, // 1..5
+        teams: [], // [{ letter: 'A', name: 'A팀', side: 'left' | 'right', members: [] }]
+        soundEnabled: true,
+      };
+
+      // Timer handles so re-runs or cancellations never overlap
+      let countdownIntervalId = null;
+      let shufflePreviewIntervalId = null;
+      let revealTimeoutIds = [];
+      let audioCtx = null;
+
+      // DOM elements
+      const els = {
+        toastContainer: document.getElementById('toastContainer'),
+        stepBadge1: document.getElementById('stepBadge1'),
+        stepBadge2: document.getElementById('stepBadge2'),
+        stepBadge3: document.getElementById('stepBadge3'),
+        soundToggleMobileBtn: document.getElementById('soundToggleMobileBtn'),
+        soundIconMobile: document.getElementById('soundIconMobile'),
+        soundLabelMobile: document.getElementById('soundLabelMobile'),
+        soundToggleDesktopBtn: document.getElementById('soundToggleDesktopBtn'),
+        soundIconDesktop: document.getElementById('soundIconDesktop'),
+        soundLabelDesktop: document.getElementById('soundLabelDesktop'),
+
+        // Chapter 1: Setup
+        chapterSetup: document.getElementById('chapterSetup'),
+        quickSampleBtn: document.getElementById('quickSampleBtn'),
+        clearAllNamesBtn: document.getElementById('clearAllNamesBtn'),
+        participantInput: document.getElementById('participantInput'),
+        addParticipantBtn: document.getElementById('addParticipantBtn'),
+        participantCountBadge: document.getElementById('participantCountBadge'),
+        participantChipsBox: document.getElementById('participantChipsBox'),
+        teamCountBtns: Array.from(document.querySelectorAll('.team-count-btn')),
+        selectedTeamLabel: document.getElementById('selectedTeamLabel'),
+        teamPreviewHelper: document.getElementById('teamPreviewHelper'),
+        startRollBtn: document.getElementById('startRollBtn'),
+
+        // Chapter 2: 3-Second Countdown
+        chapterCountdown: document.getElementById('chapterCountdown'),
+        countdownDice: document.getElementById('countdownDice'),
+        countdownHeading: document.getElementById('countdownHeading'),
+        countdownNumber: document.getElementById('countdownNumber'),
+        shufflingNamesText: document.getElementById('shufflingNamesText'),
+        cancelCountdownBtn: document.getElementById('cancelCountdownBtn'),
+
+        // Chapter 3: Result
+        chapterResult: document.getElementById('chapterResult'),
+        resultMetaText: document.getElementById('resultMetaText'),
+        rerollCountdownBtn: document.getElementById('rerollCountdownBtn'),
+        copyResultBtn: document.getElementById('copyResultBtn'),
+        backToSetupBtn: document.getElementById('backToSetupBtn'),
+        teamsRevealGrid: document.getElementById('teamsRevealGrid'),
+      };
+
+      /**
+       * Clear any active countdown, shuffle, or team reveal timers
+       */
+      function clearAllTimers() {
+        if (countdownIntervalId) {
+          clearInterval(countdownIntervalId);
+          countdownIntervalId = null;
+        }
+        if (shufflePreviewIntervalId) {
+          clearInterval(shufflePreviewIntervalId);
+          shufflePreviewIntervalId = null;
+        }
+        if (revealTimeoutIds.length > 0) {
+          revealTimeoutIds.forEach((id) => clearTimeout(id));
+          revealTimeoutIds = [];
+        }
+      }
+
+      /**
+       * Non-blocking toast notification
+       */
+      function showToast(message, type = 'info') {
+        try {
+          const palette = {
+            success: 'bg-emerald-950 text-emerald-50 border-emerald-700',
+            warning: 'bg-amber-950 text-amber-50 border-amber-700',
+            error: 'bg-rose-950 text-rose-50 border-rose-700',
+            info: 'bg-slate-900 text-white border-slate-700',
+          };
+          const icons = {
+            success: '✨',
+            warning: '⚠️',
+            error: '🛑',
+            info: '🎲',
+          };
+
+          const div = document.createElement('div');
+          div.className = `flex items-center gap-2 px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-bold transition-all duration-300 ${
+            palette[type] || palette.info
+          }`;
+          div.innerHTML = `<span class="shrink-0">${icons[type] || '🎲'}</span><span>${escapeHtml(message)}</span>`;
+          els.toastContainer.appendChild(div);
+
+          setTimeout(() => {
+            div.style.opacity = '0';
+            div.style.transform = 'translateY(-8px)';
+            setTimeout(() => {
+              if (div.parentNode) div.parentNode.removeChild(div);
+            }, 280);
+          }, 2400);
+        } catch (err) {
+          console.error('Toast error:', err);
+        }
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /**
+       * Web Audio API Sound Effects
+       * - countdown(step): rising pitch on 3 -> 2 -> 1 -> 0 ('굴려굴려!')
+       * - sideSlide(side): distinct stereo/pitch cue for 'left' vs 'right' side team entrance
+       * - fanfare: celebratory chord when all teams have appeared
+       */
+      function playSound(type, detail) {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+
+          if (!audioCtx) {
+            audioCtx = new AudioCtx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+
+          if (type === 'countdown') {
+            // Rising pitch for 3 (low-mid), 2 (mid), 1 (high), 0/roll (bright sweep)
+            const pitchMap = {
+              3: 440,
+              2: 554.37,
+              1: 659.25,
+              0: 880,
+            };
+            const freq = pitchMap[detail] || 520;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = detail === 0 ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            if (detail === 0) {
+              osc.frequency.exponentialRampToValueAtTime(1174.66, now + 0.22);
+            }
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + (detail === 0 ? 0.25 : 0.16));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + (detail === 0 ? 0.26 : 0.17));
+          } else if (type === 'sideSlide') {
+            // Distinct whoosh/pop for left vs right side entrance
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const panner = typeof audioCtx.createStereoPanner === 'function'
+              ? audioCtx.createStereoPanner()
+              : null;
+
+            if (detail === 'left') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(360, now);
+              osc.frequency.exponentialRampToValueAtTime(620, now + 0.16);
+              if (panner) panner.pan.setValueAtTime(-0.75, now);
+            } else {
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(480, now);
+              osc.frequency.exponentialRampToValueAtTime(760, now + 0.16);
+              if (panner) panner.pan.setValueAtTime(0.75, now);
+            }
+
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+
+            osc.connect(gain);
+            if (panner) {
+              gain.connect(panner);
+              panner.connect(audioCtx.destination);
+            } else {
+              gain.connect(audioCtx.destination);
+            }
+
+            osc.start(now);
+            osc.stop(now + 0.2);
+          } else if (type === 'fanfare') {
+            const chord = [523.25, 659.25, 783.99, 1046.5];
+            chord.forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              const t = now + i * 0.07;
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.07, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(t);
+              osc.stop(t + 0.3);
+            });
+          }
+        } catch (err) {
+          // Ignore audio restrictions
+        }
+      }
+
+      /**
+       * Fisher-Yates shuffle
+       */
+      function shuffle(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      /**
+       * Distribute participants evenly across `teamCount` (1..5) teams named A팀..E팀
+       */
+      function createBalancedTeams(names, count) {
+        const clampedCount = Math.max(1, Math.min(5, count));
+        const shuffled = shuffle(names);
+        const total = shuffled.length;
+
+        const baseSize = Math.floor(total / clampedCount);
+        const remainder = total % clampedCount;
+
+        const teams = [];
+        let offset = 0;
+
+        for (let i = 0; i < clampedCount; i++) {
+          const size = baseSize + (i < remainder ? 1 : 0);
+          const members = shuffled.slice(offset, offset + size);
+          offset += size;
+
+          const letter = TEAM_LETTERS[i];
+          const side = i % 2 === 0 ? 'left' : 'right';
+
+          teams.push({
+            letter,
+            name: `${letter}팀`,
+            side,
+            members,
+          });
+        }
+
+        return teams;
+      }
+
+      /**
+       * Switch active chapter screen & stepper badges
+       */
+      function setChapter(nextChapter) {
+        state.chapter = nextChapter;
+
+        els.chapterSetup.classList.add('hidden');
+        els.chapterSetup.classList.remove('flex');
+
+        els.chapterCountdown.classList.add('hidden');
+        els.chapterCountdown.classList.remove('flex');
+
+        els.chapterResult.classList.add('hidden');
+        els.chapterResult.classList.remove('flex');
+
+        const activeCls = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-rose-600 text-white shadow-xs transition';
+        const inactiveCls = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500 transition';
+
+        els.stepBadge1.className = nextChapter === 'setup' ? activeCls : inactiveCls;
+        els.stepBadge2.className = nextChapter === 'countdown' ? activeCls : inactiveCls;
+        els.stepBadge3.className = nextChapter === 'result' ? activeCls : inactiveCls;
+
+        if (nextChapter === 'setup') {
+          els.chapterSetup.classList.remove('hidden');
+          els.chapterSetup.classList.add('flex');
+        } else if (nextChapter === 'countdown') {
+          els.chapterCountdown.classList.remove('hidden');
+          els.chapterCountdown.classList.add('flex');
+        } else if (nextChapter === 'result') {
+          els.chapterResult.classList.remove('hidden');
+          els.chapterResult.classList.add('flex');
+        }
+      }
+
+      /**
+       * Add one or multiple participant names (supports comma or newline separation)
+       */
+      function addParticipantsFromInput() {
+        const raw = els.participantInput.value;
+        const parts = raw
+          .split(/[\n,]+/)
+          .map((s) => s.trim().replace(/\s+/g, ' '))
+          .filter(Boolean);
+
+        if (parts.length === 0) {
+          showToast('추가할 참가자 이름을 입력해 주세요!', 'warning');
+          els.participantInput.focus();
+          return;
+        }
+
+        state.participants.push(...parts);
+        els.participantInput.value = '';
+        els.participantInput.focus();
+        renderSetupUI();
+
+        if (parts.length === 1) {
+          showToast(`'${parts[0]}' 님 추가 완료`, 'success');
+        } else {
+          showToast(`${parts.length}명 추가 완료`, 'success');
+        }
+      }
+
+      function removeParticipantAt(index) {
+        if (index < 0 || index >= state.participants.length) return;
+        const removed = state.participants[index];
+        state.participants.splice(index, 1);
+        renderSetupUI();
+        showToast(`'${removed}' 님 삭제됨`, 'info');
+      }
+
+      function clearParticipants() {
+        if (state.participants.length === 0) return;
+        state.participants = [];
+        state.teams = [];
+        renderSetupUI();
+        showToast('참가자 명단을 비웠습니다.', 'info');
+      }
+
+      function fillSampleParticipants() {
+        state.participants = SAMPLE_NAMES.slice();
+        renderSetupUI();
+        showToast('샘플 참가자 6명이 채워졌습니다!', 'success');
+      }
+
+      function selectTeamCount(count) {
+        const num = Math.max(1, Math.min(5, Number(count) || 2));
+        state.teamCount = num;
+        renderTeamCountButtons();
+        renderPreviewHelper();
+      }
+
+      function renderTeamCountButtons() {
+        els.teamCountBtns.forEach((btn) => {
+          const val = Number(btn.getAttribute('data-teams'));
+          const isSelected = val === state.teamCount;
+          if (isSelected) {
+            btn.className =
+              'team-count-btn py-3.5 sm:py-4 rounded-2xl border-2 border-rose-600 bg-rose-600 text-white font-black text-sm sm:text-base shadow-md transition cursor-pointer flex flex-col items-center justify-center gap-0.5 scale-[1.02]';
+          } else {
+            btn.className =
+              'team-count-btn py-3.5 sm:py-4 rounded-2xl border-2 border-amber-200/90 bg-white hover:bg-amber-50 text-slate-800 font-black text-sm sm:text-base transition cursor-pointer flex flex-col items-center justify-center gap-0.5';
+          }
+        });
+
+        const lettersPreview = TEAM_LETTERS.slice(0, state.teamCount).map((l) => `${l}팀`).join(', ');
+        els.selectedTeamLabel.textContent = `${state.teamCount}팀 선택됨 (${lettersPreview})`;
+      }
+
+      function renderPreviewHelper() {
+        const total = state.participants.length;
+        if (total === 0) {
+          els.teamPreviewHelper.textContent =
+            '참가자를 1명 이상 추가한 뒤 [굴려굴려 랜덤팀짜기]를 눌러보세요.';
+          return;
+        }
+
+        const base = Math.floor(total / state.teamCount);
+        const rem = total % state.teamCount;
+        const sizeDesc =
+          rem === 0
+            ? `각 팀 ${base}명씩 균등 배정`
+            : `${base + 1}명 팀 ${rem}곳, ${base}명 팀 ${state.teamCount - rem}곳 배정`;
+
+        els.teamPreviewHelper.textContent = `총 ${total}명 → ${state.teamCount}개 팀 (${sizeDesc})`;
+      }
+
+      function renderSetupUI() {
+        const total = state.participants.length;
+        els.participantCountBadge.textContent = `${total}명`;
+
+        if (total === 0) {
+          els.participantChipsBox.innerHTML = `
+            <div class="w-full min-h-[82px] flex flex-col items-center justify-center text-center text-slate-400 text-xs sm:text-sm">
+              <span>아직 등록된 참가자가 없어요.</span>
+              <span class="text-xs mt-0.5">이름을 입력하거나 [샘플 6명 채우기]를 눌러보세요!</span>
+            </div>
+          `;
+        } else {
+          const frag = document.createDocumentFragment();
+          state.participants.forEach((name, idx) => {
+            const chip = document.createElement('span');
+            chip.className =
+              'inline-flex items-center gap-1.5 pl-3.5 pr-2 py-1.5 rounded-full bg-white border border-amber-200 hover:border-rose-300 shadow-2xs text-xs sm:text-sm font-extrabold text-slate-800 animate-chipPop';
+
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = name;
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.setAttribute('aria-label', `${name} 삭제`);
+            delBtn.className =
+              'w-5 h-5 rounded-full bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white text-xs font-black flex items-center justify-center transition cursor-pointer';
+            delBtn.textContent = '×';
+            delBtn.addEventListener('click', () => removeParticipantAt(idx));
+
+            chip.appendChild(nameSpan);
+            chip.appendChild(delBtn);
+            frag.appendChild(chip);
+          });
+          els.participantChipsBox.innerHTML = '';
+          els.participantChipsBox.appendChild(frag);
+        }
+
+        renderTeamCountButtons();
+        renderPreviewHelper();
+      }
+
+      /**
+       * Trigger animated pop on countdown number element
+       */
+      function triggerCountdownPop(labelText) {
+        els.countdownNumber.classList.remove('animate-countdownPop');
+        void els.countdownNumber.offsetWidth; // reflow
+        els.countdownNumber.textContent = labelText;
+        els.countdownNumber.classList.add('animate-countdownPop');
+      }
+
+      /**
+       * Chapter 2: Run 3-second countdown (3! -> 2! -> 1! -> 굴려굴려!) and transition to Chapter 3
+       */
+      function startCountdownAndDraw() {
+        if (state.participants.length === 0) {
+          showToast('참가자 이름을 먼저 1명 이상 추가해 주세요!', 'warning');
+          els.participantInput.focus();
+          return;
+        }
+
+        clearAllTimers();
+        setChapter('countdown');
+
+        // Pre-compute final shuffled teams
+        const nextTeams = createBalancedTeams(state.participants, state.teamCount);
+        state.teams = nextTeams;
+
+        // Start rapid live name shuffling strip during countdown
+        shufflePreviewIntervalId = setInterval(() => {
+          const preview = shuffle(state.participants).slice(0, Math.min(6, state.participants.length));
+          els.shufflingNamesText.textContent = preview.join(' · ');
+        }, 90);
+
+        // Step 0 immediately: "3!"
+        let currentStep = 3;
+        els.countdownHeading.textContent = '3초 카운트다운! 두근두근...';
+        triggerCountdownPop('3!');
+        playSound('countdown', 3);
+
+        // Every 1000ms: 3! (0s) -> 2! (1s) -> 1! (2s) -> 굴려굴려! (3s -> reveal shortly after)
+        countdownIntervalId = setInterval(() => {
+          currentStep -= 1;
+
+          if (currentStep === 2) {
+            triggerCountdownPop('2!');
+            playSound('countdown', 2);
+          } else if (currentStep === 1) {
+            triggerCountdownPop('1!');
+            playSound('countdown', 1);
+          } else if (currentStep <= 0) {
+            clearInterval(countdownIntervalId);
+            countdownIntervalId = null;
+
+            if (shufflePreviewIntervalId) {
+              clearInterval(shufflePreviewIntervalId);
+              shufflePreviewIntervalId = null;
+            }
+
+            els.countdownHeading.textContent = '굴려굴려!! 팀 공개!';
+            triggerCountdownPop('🎲');
+            playSound('countdown', 0);
+
+            const finishId = setTimeout(() => {
+              revealTeamsChapter(state.teams);
+            }, 350);
+            revealTimeoutIds.push(finishId);
+          }
+        }, 1000);
+      }
+
+      /**
+       * Chapter 3: Switch to result view and animate A팀~E팀 in from alternating left/right sides
+       */
+      function revealTeamsChapter(teamsList) {
+        clearAllTimers();
+        setChapter('result');
+
+        const totalMembers = teamsList.reduce((sum, t) => sum + t.members.length, 0);
+        els.resultMetaText.textContent = `총 ${totalMembers}명이 ${teamsList.length}개 팀(A팀~${
+          TEAM_LETTERS[teamsList.length - 1]
+        }팀)으로 배정되었습니다.`;
+
+        els.teamsRevealGrid.innerHTML = '';
+
+        // Create placeholders and stagger entrance from left & right sides with distinct sound per side
+        teamsList.forEach((team, idx) => {
+          const style = TEAM_CARD_STYLES[team.letter] || TEAM_CARD_STYLES.A;
+          const card = document.createElement('article');
+          card.className = `opacity-0 rounded-2xl border-2 ${style.border} bg-white shadow-card overflow-hidden flex flex-col`;
+
+          const header = document.createElement('div');
+          header.className = `px-4 py-3 border-b ${style.headerBg} flex items-center justify-between gap-2`;
+
+          const leftInfo = document.createElement('div');
+          leftInfo.className = 'flex items-center gap-2.5';
+
+          const letterBadge = document.createElement('span');
+          letterBadge.className = `w-8 h-8 rounded-xl ${style.badge} text-sm font-black flex items-center justify-center shadow-2xs`;
+          letterBadge.textContent = team.letter;
+
+          const titleWrap = document.createElement('div');
+          titleWrap.innerHTML = `
+            <h3 class="text-base sm:text-lg font-black text-slate-900 leading-none">${escapeHtml(team.name)}</h3>
+            <span class="text-[11px] font-bold text-slate-500">${escapeHtml(style.sideLabel)}</span>
+          `;
+
+          leftInfo.appendChild(letterBadge);
+          leftInfo.appendChild(titleWrap);
+
+          const countPill = document.createElement('span');
+          countPill.className =
+            'px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-xs font-black text-slate-700';
+          countPill.textContent = `${team.members.length}명`;
+
+          header.appendChild(leftInfo);
+          header.appendChild(countPill);
+
+          const body = document.createElement('div');
+          body.className = 'p-4 flex-1';
+
+          const ul = document.createElement('ul');
+          ul.className = 'space-y-1.5';
+
+          team.members.forEach((member) => {
+            const li = document.createElement('li');
+            li.className =
+              'flex items-center gap-2.5 px-3 py-2 rounded-xl bg-amber-50/40 border border-amber-100 text-sm font-extrabold text-slate-800';
+
+            const dot = document.createElement('span');
+            dot.className = `w-2 h-2 rounded-full ${style.dot} shrink-0`;
+
+            const span = document.createElement('span');
+            span.textContent = member;
+
+            li.appendChild(dot);
+            li.appendChild(span);
+            ul.appendChild(li);
+          });
+
+          body.appendChild(ul);
+          card.appendChild(header);
+          card.appendChild(body);
+          els.teamsRevealGrid.appendChild(card);
+
+          // Staggered side entrance animation + sound effect
+          const delayMs = idx * 240;
+          const timerId = setTimeout(() => {
+            card.classList.remove('opacity-0');
+            card.classList.add(style.animClass);
+            playSound('sideSlide', team.side);
+          }, delayMs);
+          revealTimeoutIds.push(timerId);
+        });
+
+        // Celebratory chord after all team cards have slid in
+        const fanfareDelay = teamsList.length * 240 + 180;
+        const fanfareId = setTimeout(() => {
+          playSound('fanfare');
+        }, fanfareDelay);
+        revealTimeoutIds.push(fanfareId);
+      }
+
+      /**
+       * Copy team results to clipboard using execCommand fallback for iFrame safety
+       */
+      function copyResults() {
+        if (!state.teams || state.teams.length === 0) {
+          showToast('복사할 팀 결과가 없습니다.', 'warning');
+          return;
+        }
+
+        const lines = ['🎲 [굴려굴려 송년회 팀짜기 결과]', ''];
+        state.teams.forEach((team) => {
+          lines.push(`■ ${team.name} (${team.members.length}명)`);
+          lines.push(`  - ${team.members.join(', ')}`);
+        });
+        const text = lines.join('\n');
+
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+
+          if (ok) {
+            showToast('팀 결과가 클립보드에 복사되었습니다!', 'success');
+          } else {
+            showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.', 'error');
+          }
+        } catch (err) {
+          showToast('복사 중 오류가 발생했습니다.', 'error');
+        }
+      }
+
+      /**
+       * Update sound toggle UI on both mobile & desktop
+       */
+      function updateSoundUI() {
+        const enabled = state.soundEnabled;
+        els.soundIconMobile.textContent = enabled ? '🔊' : '🔇';
+        els.soundLabelMobile.textContent = enabled ? 'ON' : 'OFF';
+        els.soundToggleMobileBtn.setAttribute('aria-pressed', String(enabled));
+
+        els.soundIconDesktop.textContent = enabled ? '🔊' : '🔇';
+        els.soundLabelDesktop.textContent = enabled ? '효과음 ON' : '효과음 OFF';
+        els.soundToggleDesktopBtn.setAttribute('aria-pressed', String(enabled));
+      }
+
+      function toggleSound() {
+        state.soundEnabled = !state.soundEnabled;
+        updateSoundUI();
+        if (state.soundEnabled) {
+          playSound('countdown', 1);
+          showToast('효과음이 켜졌습니다.', 'info');
+        } else {
+          showToast('효과음이 꺼졌습니다.', 'info');
+        }
+      }
+
+      function bindEvents() {
+        els.soundToggleMobileBtn.addEventListener('click', toggleSound);
+        els.soundToggleDesktopBtn.addEventListener('click', toggleSound);
+
+        els.addParticipantBtn.addEventListener('click', addParticipantsFromInput);
+        els.participantInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addParticipantsFromInput();
+          }
+        });
+
+        els.quickSampleBtn.addEventListener('click', fillSampleParticipants);
+        els.clearAllNamesBtn.addEventListener('click', clearParticipants);
+
+        els.teamCountBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const count = Number(btn.getAttribute('data-teams'));
+            selectTeamCount(count);
+          });
+        });
+
+        els.startRollBtn.addEventListener('click', startCountdownAndDraw);
+
+        els.cancelCountdownBtn.addEventListener('click', () => {
+          clearAllTimers();
+          setChapter('setup');
+          showToast('카운트다운을 취소하고 설정 화면으로 돌아왔습니다.', 'info');
+        });
+
+        els.rerollCountdownBtn.addEventListener('click', startCountdownAndDraw);
+        els.copyResultBtn.addEventListener('click', copyResults);
+        els.backToSetupBtn.addEventListener('click', () => {
+          clearAllTimers();
+          setChapter('setup');
+        });
+      }
+
+      // Initialize app
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        updateSoundUI();
+        renderSetupUI();
+        setChapter('setup');
+      });
+    })();
+  </script>
+</body>
+</html>
